@@ -1,0 +1,27 @@
+# name: test/sql/schengen.test
+# description: test schengen extension scan and setup
+# group: [sql]
+
+require schengen
+
+query T rowsort
+CALL schengen(1.0);
+----
+customer
+lineitem
+nation
+orders
+part
+partsupp
+region
+supplier
+
+query I
+SELECT count(*) FROM region;
+----
+5
+
+query I
+SELECT count(*) FROM schengen_scan('lineitem', 1.0);
+----
+6001215

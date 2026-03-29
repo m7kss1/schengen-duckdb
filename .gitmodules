@@ -6,3 +6,6 @@
 	path = extension-ci-tools
 	url = https://github.com/duckdb/extension-ci-tools
 	branch = main
+[submodule "contrib/schengen"]
+	path = contrib/schengen
+	url = git@github.com:m7kss1/schengen.git
